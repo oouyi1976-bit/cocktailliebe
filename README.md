@@ -26,4 +26,4 @@ Der Build wird nach `dist/` geschrieben und ist für Cloudflare Pages vorbereite
 - Gemeinsamer Header, Footer und SEO-Layout liegen unter `src/components/` beziehungsweise `src/layouts/`.
 - Der wiederhergestellte Designstand liegt in `src/styles/recovered.css`.
 - Lokale Bilder und sonstige statische Assets liegen unter `public/`.
-- Das ursprüngliche Deployment-Manifest und die unveränderten Sicherungen liegen unter `recovery/`.
+- Das ursprüngliche Deployment-Manifest und die unveränderten Sicherungen liegen lokal unter `recovery/`; diese umfangreichen Sicherungen sind bewusst von Git ausgeschlossen.

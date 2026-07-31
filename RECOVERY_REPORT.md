@@ -46,7 +46,10 @@ Stand: 31. Juli 2026
   - `marketing/quality-check/screenshots/erdbeer-minze-desktop.png` (1440 × 3445 px)
   - `marketing/quality-check/screenshots/erdbeer-minze-mobile.png` (390 × 6912 px)
 
-## Noch nicht erfolgt
+## Veröffentlichung
 
-- Kein Deployment auf Cloudflare Pages
-- Kein GitHub-Push
+- Öffentliches GitHub-Repository: `https://github.com/oouyi1976-bit/cocktailliebe`
+- Cloudflare-Pages-Produktionsprojekt: `cocktailliebe`
+- Produktions-URL: `https://cocktailliebe.pages.dev/`
+- Deployment vom 31. Juli 2026: `https://7846a3b5.cocktailliebe.pages.dev/`
+- Neue Live-Seite: `https://cocktailliebe.pages.dev/alkoholfrei/erdbeer-minze-mocktail/`
