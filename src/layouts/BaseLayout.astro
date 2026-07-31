@@ -1,0 +1,89 @@
+---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import "../styles/recovered.css";
+import { ADSENSE_PUBLISHER_ID, SITE_NAME, SITE_URL } from "../config";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  image?: string;
+  imageAlt?: string;
+  bodyClass?: string;
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  image = "/og.png",
+  imageAlt = "CocktailLiebe – sommerliche Cocktail- und Mocktail-Rezepte",
+  bodyClass = "",
+  schemas = [],
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, SITE_URL).href;
+const socialImage = new URL(image, SITE_URL).href;
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.png`,
+  slogan: "Mixen. Genießen. Leben.",
+};
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  inLanguage: "de-DE",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${SITE_URL}/suche/?q={search_term_string}`,
+    "query-input": "required name=search_term_string",
+  },
+};
+const structuredData = [organizationSchema, websiteSchema, ...schemas];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#0d4f4b" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <script
+      is:inline
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUBLISHER_ID}`}
+      crossorigin="anonymous"></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <SiteHeader />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

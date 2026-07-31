@@ -1,0 +1,38 @@
+---
+const navigation = [
+  ["Startseite", "/"],
+  ["Rezepte", "/rezepte/"],
+  ["Alkoholfrei", "/alkoholfrei/"],
+  ["Cocktails mit Alkohol", "/cocktails-mit-alkohol/"],
+  ["Tools & Zubehör", "/zubehoer/"],
+  ["Magazin", "/magazin/"],
+  ["Über uns", "/ueber-uns/"],
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="CocktailLiebe Startseite">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>Cocktail<span>Liebe</span></strong>
+        <small>Mixen. Genießen. Leben.</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Hauptnavigation">
+      {navigation.map(([label, href]) => <a href={href}>{label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-button heart-icon" href="/rezepte/#favoriten" aria-label="Favoriten">♡</a>
+      <a class="icon-button search-icon" href="/suche/" aria-label="Suchen"><span aria-hidden="true"></span></a>
+      <details class="mobile-menu">
+        <summary aria-label="Menü öffnen"><i></i><i></i><i></i></summary>
+        <nav aria-label="Mobile Navigation">
+          {navigation.map(([label, href]) => <a href={href}>{label}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

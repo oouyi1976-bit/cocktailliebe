@@ -1,0 +1,45 @@
+---
+import type { AffiliateProduct } from "../data/affiliateProducts";
+
+interface Props {
+  product: AffiliateProduct;
+}
+
+const { product } = Astro.props;
+const isActive = product.affiliateStatus === "active" && Boolean(product.affiliateUrl);
+---
+
+<article class:list={["product-card", "compact", { placeholder: !isActive }]}>
+  {
+    isActive ? (
+      <a
+        href={product.affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        aria-label={`${product.title} bei Amazon ansehen`}
+      >
+        <div class="product-media">
+          <img src={product.image} alt={product.imageAlt} width="900" height="900" loading="lazy" />
+        </div>
+        <div class="product-card-body">
+          <small>{product.category}</small>
+          <h3>{product.title}</h3>
+          <p>{product.description}</p>
+          <span class="button button-small">{product.buttonText} <b aria-hidden="true">→</b></span>
+        </div>
+      </a>
+    ) : (
+      <div>
+        <div class="product-media">
+          <img src={product.image} alt={product.imageAlt} width="900" height="900" loading="lazy" />
+        </div>
+        <div class="product-card-body">
+          <small>{product.category}</small>
+          <h3>{product.title}</h3>
+          <p>{product.description}</p>
+          <span class="button button-small" aria-disabled="true">Amazon-Link folgt</span>
+        </div>
+      </div>
+    )
+  }
+</article>
